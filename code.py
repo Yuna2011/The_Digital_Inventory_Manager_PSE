@@ -20,7 +20,7 @@ class Product:
 
     def __str__(self):
         # TODO: Format output nicely
-        return f"ID: {self.product_id} | {self.name} (${self.price}) | {self.quantity}"
+        return f"ID: {self.product_id} | {self.name} (${self.price}) | Stock : {self.quantity}"
 
 class Inventory:
     def __init__(self):
