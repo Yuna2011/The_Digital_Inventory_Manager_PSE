@@ -36,10 +36,44 @@ class Inventory:
         self.product[product_id].update_stock(amount)
         pass
 
+    def sell_product(self, product_id, amount):
+        self.product[product_id].update_stock(-amount)
+        pass
+
     def display_all(self):
         # TODO: Iterate and print
-        pass
+        for product in self.products.values():
+            print(product)
 
 if __name__ == "__main__": # research what __main__ and __name__ actually does!
     # TODO: Write a while loop to interact with user 
-    print("Welcome to the Inventory Manager")
+    Inventories = Inventory()
+    while True: 
+        print("""Welcome to the Inventory Manager
+    1. Add New Product
+    2. View All Inventory
+    3. Update Product Stock (Buy/Sell)
+    4. Exit""")
+        options = input("Choose an option (1/2/3/4) : ")
+
+        if options == '1':
+            product_add = input("What is the name of the product : ")
+            Inventories.add_product(product_add)
+        elif options == '2':
+            Inventories.display_all()
+        elif options == '3':
+            while True:
+                print("""Would you like to buy or sell?
+1. Buy
+2. Sell""")
+                option = input("Choose an option (1/2) : ")
+                if option == "1":
+                    Inventories.restock()
+                elif option == "2":
+                    Inventories.sell_product()
+                else:
+                    print("Invalid Choice. Please try again.")
+        elif options == '4':
+            break
+        else:
+            print("Invalid Choice. Please try again.")
